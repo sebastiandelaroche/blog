@@ -1,63 +1,79 @@
-# Astro Starter Kit: Blog
+# Sebastian's Blog
 
-```sh
-pnpm create astro@latest -- --template blog
-```
+Source for **[sebastian.alsysta.com](https://sebastian.alsysta.com)**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+I'm a software engineer with 12+ years of experience, moving into **quant engineering**. This blog is where I write my notes while I study for that move, so what I learn stays organized in one place.
 
-Features:
+## What you'll find here
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+- **Mathematics**: notes from my degree coursework
+- **Statistics and probability**: the foundations behind quantitative work
+- **Quant engineering**: quantitative finance concepts and the engineering around them
+- **The career switch**: what carries over from software engineering and what doesn't
 
-## 🚀 Project Structure
+You can follow new posts via RSS at [`/rss.xml`](https://sebastian.alsysta.com/rss.xml).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Writing a post
+
+Posts live in `src/content/blog/`. Give each post its own folder so its images stay next to it:
 
 ```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+src/content/blog/
+└── my-post/          → published at /blog/my-post/
+    ├── index.md
+    └── cover.jpg
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Start the file with this frontmatter:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```yaml
+---
+title: 'Post title'
+description: 'One or two sentences, shown in listings, RSS and link previews.'
+pubDate: '2026-12-01'
+updatedDate: '2026-12-05'   # optional
+heroImage: './cover.jpg'    # optional
+tags: ['statistics']        # optional
+draft: true                 # optional: visible locally, hidden when published
+---
+```
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+Leave `draft: true` while a post is in progress, and remove it when the post is ready to publish. Use `.mdx` instead of `.md` when a post needs components.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Running it locally
 
-## 🧞 Commands
+Requirements: **Node.js 22.23.4+** and **pnpm**.
 
-All commands are run from the root of the project, from a terminal:
+```sh
+pnpm install
+pnpm dev        # http://localhost:4321
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+| Command        | What it does                                    |
+| :------------- | :---------------------------------------------- |
+| `pnpm dev`     | Start the dev server, including draft posts     |
+| `pnpm check`   | Type-check the project                          |
+| `pnpm build`   | Build the production site into `dist/`          |
+| `pnpm preview` | Serve the production build locally              |
 
-## 👀 Want to learn more?
+Run `pnpm check && pnpm build` before publishing. A post with invalid frontmatter fails the build, so problems show up before they reach the site.
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## How it's built
 
-## Credit
+A fully static site built with [Astro](https://astro.build): Markdown/MDX content, plain CSS and TypeScript, with no client-side framework.
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+```text
+src/
+├── content/blog/       # the posts
+├── content.config.ts   # frontmatter schema
+├── lib/posts.ts        # which posts are published, newest first
+├── layouts/            # page shell and post layout
+├── pages/              # routes, including the RSS feed
+└── consts.ts           # site title and description
+```
+
+Instructions for AI coding assistants are in [`AGENTS.md`](./AGENTS.md).
+
+## Credits
+
+Built on the official Astro blog starter, whose design is based on [Bear Blog](https://github.com/HermanMartinus/bearblog/).
