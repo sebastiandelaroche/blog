@@ -78,7 +78,20 @@ draft: true                 # optional; drafts show in dev only
 ```
 
 - Only create or edit post content when asked. Posts are the owner's own notes: do not rewrite their wording beyond what was requested.
-- Math rendering (LaTeX) is **not** set up yet. Ask before adding it, for example with remark-math + KaTeX.
+- Math is rendered at build time with KaTeX: `$...$` inline, `$$...$$` for display math (on their own lines).
+- Folders or files starting with `_` in `src/content/blog/` are ignored by the loader.
+
+## Skills and raw material
+
+Reusable workflows live in `.agents/skills/<name>/SKILL.md` (`.claude/skills` is a symlink to the same folder). If your agent does not load skills automatically, read the matching `SKILL.md` before doing that task.
+
+| Skill | Use it when |
+| --- | --- |
+| `new-post` | Turning raw material into a draft post |
+| `social-post` | Drafting LinkedIn and X posts that share a blog post |
+
+- `inbox/` holds the owner's raw material (notes, book screenshots, photos), one folder per post. It is git-ignored: never move its contents into git, and never publish book scans.
+- `docs/voice.md` describes how the owner writes. Read it before writing anything published under their name.
 
 ## Astro documentation
 

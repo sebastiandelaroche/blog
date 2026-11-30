@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# raw material for posts (notes, book screenshots, photos): never committed
+inbox/*
+!inbox/README.md

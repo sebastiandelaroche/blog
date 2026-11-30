@@ -3,8 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
-	// Load Markdown and MDX files in the `src/content/blog/` directory.
-	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+	// Load Markdown and MDX files in `src/content/blog/`.
+	// Files and folders starting with `_` are skipped (e.g. `_social.md` drafts next to a post).
+	loader: glob({ base: './src/content/blog', pattern: ['**/*.{md,mdx}', '!**/_*', '!**/_*/**'] }),
 	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
