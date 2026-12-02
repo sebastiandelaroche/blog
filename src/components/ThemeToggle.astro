@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button class="ibtn theme-toggle" type="button" aria-label="Switch light or dark theme">
+	<Icon name="moon" size={20} class="when-light" />
+	<Icon name="sun" size={20} class="when-dark" />
+</button>
+
+<style>
+	:global(:root[data-theme='dark']) .when-light,
+	:global(:root:not([data-theme='dark'])) .when-dark {
+		display: none;
+	}
+</style>
+
+<script>
+	for (const btn of document.querySelectorAll<HTMLButtonElement>('.theme-toggle')) {
+		btn.addEventListener('click', () => {
+			const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			document.documentElement.dataset.theme = next;
+			try {
+				localStorage.setItem('theme', next);
+			} catch {}
+		});
+	}
+</script>

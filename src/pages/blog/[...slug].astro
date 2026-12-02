@@ -4,18 +4,23 @@ import BlogPost from '../../layouts/BlogPost.astro';
 import { getPublishedPosts, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
-	const posts = await getPublishedPosts();
-	return posts.map((post) => ({
+	const posts = await getPublishedPosts(); // newest first
+	return posts.map((post, i) => ({
 		params: { slug: post.id },
-		props: post,
+		props: { post, next: posts[i - 1], prev: posts[i + 1] },
 	}));
 }
-type Props = Post;
 
-const post = Astro.props;
-const { Content } = await render(post);
+interface Props {
+	post: Post;
+	prev?: Post;
+	next?: Post;
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost post={post} headings={headings} prev={prev} next={next}>
 	<Content />
 </BlogPost>

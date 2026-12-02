@@ -17,8 +17,8 @@ Name the new system **"Sebastian's Blog . Design System"** and keep it separate 
 
 ## About the blog
 
-- **Who writes it:** I'm a software engineer with 12+ years of experience, moving into quant engineering. I'm also studying a degree in mathematics and statistics.
-- **What it is:** my study notes, written in public: mathematics, statistics and probability, and quantitative finance.
+- **Who writes it:** I'm a software engineer with 12+ years of experience, moving into quant engineering. I'm studying a degree in mathematics and statistics, along with everything else the quant role needs.
+- **What it is:** notes on everything I learn, written in public. Mainly mathematics, statistics and probability, quantitative finance, C++ and programming, and sometimes AI engineering. The list will grow, so the design must not depend on a fixed set of topics: tags organize the posts.
 - **Who reads it:** mainly me, as notes I'll come back to. Then recruiters, quants and engineers who want to see what I'm learning.
 - **Language:** English.
 
@@ -47,7 +47,7 @@ Use realistic content, not lorem ipsum. A sample post is below.
 
 1. **Home:** short intro about me and the quant path, then the latest posts.
 2. **Post list:** all posts, newest first, with date and tags. Most posts won't have a cover image, so the list must look good without images.
-3. **Post page:** the most important screen. It must handle headings, inline and display math, code blocks, tables, a references section, the date and tags. Optional: a table of contents for long posts.
+3. **Post page:** the most important screen. It must handle headings, inline and display math, code blocks (some posts will be mostly C++ or Python code), tables, a references section, the date and tags. Optional: a table of contents for long posts.
 4. **Tag page:** posts for one tag, e.g. "statistics".
 5. **About:** my background and why I'm switching to quant.
 6. **Mobile versions** of the post list and post page.
@@ -63,9 +63,3 @@ Title: **Standard deviation, step by step**. Tags: statistics. It contains:
 - a short Python code block
 - a "Why it matters for quant work" section
 - a References section
-
-## Technical constraints (for the hand-off)
-
-- The site is built with **Astro**, fully static, with **plain CSS**: no Tailwind, no component library, minimal JavaScript.
-- Please deliver the design system as **CSS custom properties** (`:root { --color-bg: … }`, with a dark mode version), so it can go straight into `src/styles/global.css`.
-- Icons as SVG.

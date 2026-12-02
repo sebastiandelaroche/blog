@@ -20,8 +20,27 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION, image } = Astro.prop
 		<BaseHead title={title} description={description} image={image} />
 	</head>
 	<body>
+		<a class="skip ui" href="#content">Skip to content</a>
 		<Header />
 		<slot />
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.skip {
+		position: absolute;
+		left: 12px;
+		top: -60px;
+		z-index: 20;
+		padding: 8px 14px;
+		border-radius: 8px;
+		background: var(--accent);
+		color: var(--onAccent);
+		font-size: 15px;
+		text-decoration: none;
+	}
+	.skip:focus {
+		top: 12px;
+	}
+</style>

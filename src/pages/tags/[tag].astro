@@ -1,0 +1,117 @@
+---
+import Icon from '../../components/Icon.astro';
+import PostItem from '../../components/PostItem.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../../consts';
+import { getPublishedPosts, type Post } from '../../lib/posts';
+import { collectTags, TAG_INFO, tagHref, tagSlug } from '../../lib/tags';
+
+export async function getStaticPaths() {
+	const tags = collectTags(await getPublishedPosts());
+	return tags.map((t) => {
+		// Related: other tags that appear on the same posts, most shared first
+		const counts = new Map<string, number>();
+		for (const post of t.posts) {
+			for (const other of post.data.tags) {
+				if (other !== t.name) counts.set(other, (counts.get(other) ?? 0) + 1);
+			}
+		}
+		const related = [...counts].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+		return { params: { tag: tagSlug(t.name) }, props: { name: t.name, posts: t.posts, related } };
+	});
+}
+
+interface Props {
+	name: string;
+	posts: Post[];
+	related: string[];
+}
+
+const { name, posts, related } = Astro.props;
+const info = TAG_INFO[name];
+const n = posts.length;
+---
+
+<BaseLayout title={`${name} · ${SITE_TITLE}`} description={info?.description ?? `Posts tagged ${name}.`}>
+	<main id="content" class="narrow">
+		<a class="back" href="/tags/"><Icon name="arrow-left" />All tags</a>
+		<span class="lbl-over over"><Icon name="tag" size={14} />Tag</span>
+		<h1>
+			{name}
+			<span class="ui count">{n === 0 ? 'No posts yet' : `${n} ${n === 1 ? 'post' : 'posts'}`}</span>
+		</h1>
+		{info && <p class="intro">{info.description}</p>}
+		{
+			related.length > 0 && (
+				<div class="related ui">
+					<span class="rel-label">Related</span>
+					{related.map((r) => (
+						<a class="chip" href={tagHref(r)}>
+							{r}
+						</a>
+					))}
+				</div>
+			)
+		}
+		<div class="list">
+			{posts.map((post) => <PostItem post={post} as="h2" />)}
+			{n === 0 && <p class="ui empty">{info?.empty ?? 'Nothing here yet.'}</p>}
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.narrow {
+		max-width: var(--w-narrow);
+		margin: 0 auto;
+		padding: 72px var(--pad-x) 0;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.over {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+	h1 {
+		display: flex;
+		align-items: baseline;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+	.count {
+		font-size: 18px;
+		font-weight: 500;
+		color: var(--muted);
+		letter-spacing: 0;
+	}
+	.intro {
+		color: var(--text2);
+		max-width: 640px;
+	}
+	.related {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.rel-label {
+		font-size: 14px;
+		color: var(--muted);
+		margin-right: 4px;
+	}
+	.list {
+		margin-top: 24px;
+		border-top: 1px solid var(--border);
+	}
+	.empty {
+		padding: 28px 0;
+		color: var(--muted);
+	}
+	@media (max-width: 639px) {
+		.narrow {
+			padding-top: 32px;
+		}
+	}
+</style>

@@ -1,0 +1,13 @@
+---
+/** The Alsysta mark. Colours come from --logo and --logoAccent so it follows the theme. */
+interface Props {
+	size?: number;
+}
+const { size = 26 } = Astro.props;
+---
+
+<svg width={(size * 27.2) / 26} height={size} viewBox="-6 0 278 266" aria-hidden="true">
+	<polygon points="128,0 138,0 198,120 156,120 133,74 37,266 -5,266" fill="var(--logo)"></polygon>
+	<polygon points="121,130 238,130 257,168 102,168" fill="var(--logoAccent)"></polygon>
+	<polygon points="97,178 227,178 271,266 229,266 204,216 78,216" fill="var(--logo)"></polygon>
+</svg>

@@ -79,6 +79,8 @@ draft: true                 # optional; drafts show in dev only
 
 - Only create or edit post content when asked. Posts are the owner's own notes: do not rewrite their wording beyond what was requested.
 - Math is rendered at build time with KaTeX: `$...$` inline, `$$...$$` for display math (on their own lines).
+- Callouts are blockquotes starting with `[!NOTE]`, `[!WARNING]` or `[!KEY]`, optionally followed by a custom label (`> [!KEY] Key idea`). See `src/lib/rehype-prose.ts`.
+- Tags get their description on the tag pages from `TAG_INFO` in `src/lib/tags.ts`.
 - Folders or files starting with `_` in `src/content/blog/` are ignored by the loader.
 
 ## Skills and raw material

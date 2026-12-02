@@ -1,0 +1,342 @@
+/*
+  Styles for rendered Markdown inside a post (and the About page).
+  Everything is scoped to .prose so it never leaks into page chrome.
+*/
+
+.prose {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.prose > * {
+	margin: 0;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+	position: relative;
+	scroll-margin-top: 24px;
+}
+.prose h2 {
+	margin-top: 16px;
+}
+.prose h3 {
+	margin-top: 4px;
+}
+
+/* "#" anchor next to headings (added by the post page script) */
+.prose a.anchor {
+	position: absolute;
+	left: -1.05em;
+	top: 0;
+	width: 1em;
+	color: var(--muted);
+	text-decoration: none;
+	font-weight: 400;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+.prose :is(h2, h3, h4):hover a.anchor,
+.prose a.anchor:focus {
+	opacity: 1;
+}
+.prose a.anchor:hover {
+	color: var(--link);
+}
+
+.prose em {
+	font-style: italic;
+}
+.prose strong {
+	font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.4em;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.prose li > ul,
+.prose li > ol {
+	margin-top: 8px;
+}
+.prose li::marker {
+	color: var(--muted);
+}
+
+/* Inline code */
+.prose :not(pre) > code {
+	font-family: var(--font-mono);
+	font-variant-ligatures: none;
+	font-size: 0.84em;
+	background: var(--code);
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	padding: 1px 5px;
+}
+
+/* Blockquote: big accent quote mark, no side border */
+.prose blockquote {
+	margin: 0;
+	padding: 4px 0 4px 40px;
+	position: relative;
+	font-style: italic;
+	color: var(--text2);
+}
+.prose blockquote::before {
+	content: '\201C';
+	position: absolute;
+	left: 0;
+	top: -14px;
+	font-family: var(--font-body);
+	font-style: normal;
+	font-size: 60px;
+	line-height: 1;
+	color: var(--accent);
+}
+.prose blockquote p + p {
+	margin-top: 12px;
+}
+.prose blockquote cite {
+	display: block;
+	margin-top: 8px;
+	font-style: normal;
+	font-family: var(--font-ui);
+	font-size: 14px;
+	color: var(--muted);
+}
+
+/* Callouts: > [!NOTE], > [!WARNING], > [!KEY] (see src/lib/rehype-callouts.ts) */
+.prose .callout {
+	border-radius: 10px;
+	padding: 16px 20px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 17px;
+	line-height: 1.65;
+	font-style: normal;
+	color: var(--text);
+}
+.prose .callout p + p {
+	margin-top: 8px;
+}
+.prose .callout .lbl {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--font-ui);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	line-height: 1.4;
+}
+.prose .callout .lbl::before {
+	content: '';
+	width: 16px;
+	height: 16px;
+	flex: none;
+	background: currentColor;
+	-webkit-mask: var(--icon) center / contain no-repeat;
+	mask: var(--icon) center / contain no-repeat;
+}
+.prose .callout.note {
+	background: var(--noteSoft);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+}
+.prose .callout.note .lbl {
+	color: var(--note);
+}
+.prose .callout.warn {
+	background: var(--warnSoft);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+.prose .callout.warn .lbl {
+	color: var(--warn);
+}
+.prose .callout.key {
+	background: var(--accentSoft);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+}
+.prose .callout.key .lbl {
+	color: var(--accent);
+}
+
+/* Tables: wrapped in .tbl-wrap so wide tables scroll inside their frame */
+.prose .tbl-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+.prose table {
+	border-collapse: collapse;
+	width: 100%;
+	font-family: var(--font-ui);
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+}
+.prose th {
+	text-align: right;
+	font-weight: 600;
+	color: var(--heading);
+	padding: 11px 16px;
+	border-bottom: 1px solid var(--border2);
+	background: var(--surface);
+	white-space: nowrap;
+}
+.prose td {
+	text-align: right;
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--border);
+	color: var(--text);
+	white-space: nowrap;
+}
+.prose th:first-child,
+.prose td:first-child {
+	text-align: left;
+}
+.prose th[align='left'],
+.prose td[align='left'] {
+	text-align: left;
+}
+.prose th[align='center'],
+.prose td[align='center'] {
+	text-align: center;
+}
+.prose tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+/* Code blocks: wrapped in .cb with a file/language bar and copy button */
+.prose .cb {
+	background: var(--code);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	overflow: hidden;
+}
+.prose .cb-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 6px 0 16px;
+	height: 40px;
+	border-bottom: 1px solid var(--border);
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	color: var(--muted);
+}
+.prose .cb-bar button {
+	height: 32px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--text2);
+	font-family: var(--font-ui);
+	font-size: 13px;
+	cursor: pointer;
+}
+.prose .cb-bar button:hover {
+	background: var(--surface);
+}
+.prose pre {
+	margin: 0;
+	padding: 16px 18px;
+	overflow-x: auto;
+	font-family: var(--font-mono);
+	font-variant-ligatures: none;
+	font-size: 14.5px;
+	line-height: 1.65;
+	color: var(--text);
+	background: var(--code) !important;
+	border-radius: 10px;
+	border: 1px solid var(--border);
+}
+.prose .cb pre {
+	border: 0;
+	border-radius: 0;
+}
+.prose pre code {
+	font-family: inherit;
+}
+/* Shiki emits both themes as CSS variables; pick one by data-theme */
+.prose pre span {
+	color: var(--shiki-light);
+	font-style: var(--shiki-light-font-style);
+}
+:root[data-theme='dark'] .prose pre span {
+	color: var(--shiki-dark);
+	font-style: var(--shiki-dark-font-style);
+}
+
+/* Horizontal rule: three dots, the middle one in the accent */
+.prose hr {
+	border: 0;
+	height: 6px;
+	margin: 8px 0;
+	background:
+		radial-gradient(circle, var(--border2) 3px, transparent 3.5px) calc(50% - 16px) 0 / 6px 6px no-repeat,
+		radial-gradient(circle, var(--accent) 3px, transparent 3.5px) 50% 0 / 6px 6px no-repeat,
+		radial-gradient(circle, var(--border2) 3px, transparent 3.5px) calc(50% + 16px) 0 / 6px 6px no-repeat;
+}
+
+/* Images and figures */
+.prose img {
+	border-radius: 10px;
+	display: block;
+	margin: 0 auto;
+}
+.prose figcaption,
+.prose .caption {
+	font-family: var(--font-ui);
+	font-size: 14px;
+	color: var(--muted);
+	margin-top: -14px;
+}
+
+/* Math (KaTeX) */
+.prose .katex {
+	font-size: 1.21em;
+}
+.prose .katex-display {
+	margin: 0;
+	padding: 4px 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+.prose p:has(> .katex-display:only-child) {
+	margin: 0;
+}
+
+/* Footnotes (GFM) */
+.prose .footnotes {
+	font-family: var(--font-ui);
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--text2);
+}
+
+@media (max-width: 639px) {
+	.prose {
+		gap: 22px;
+	}
+	.prose a.anchor {
+		position: static;
+		opacity: 0.5;
+		margin-left: 0.3em;
+		width: auto;
+	}
+	.prose pre {
+		font-size: 13.5px;
+		padding: 14px;
+	}
+}

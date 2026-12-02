@@ -1,0 +1,105 @@
+---
+import { tagHref } from '../lib/tags';
+import { type Post, readingTime } from '../lib/posts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	post: Post;
+	/** Heading level for the title; h3 under a section h2, h2 directly under the page h1. */
+	as?: 'h2' | 'h3';
+}
+
+const { post, as: Heading = 'h3' } = Astro.props;
+const { title, description, pubDate, tags, draft } = post.data;
+---
+
+<article class="post-item">
+	<div class="meta when">
+		<span><FormattedDate date={pubDate} /></span>
+		<span class="rt">{readingTime(post)} min read</span>
+	</div>
+	<div class="body">
+		<Heading class="title">
+			<a class="plain" href={`/blog/${post.id}/`}><span class="ttl">{title}</span></a>
+			{draft && <span class="chip draft">draft</span>}
+		</Heading>
+		<p class="desc">{description}</p>
+		{
+			tags.length > 0 && (
+				<div class="tags">
+					{tags.map((t) => (
+						<a class="chip" href={tagHref(t)}>
+							{t}
+						</a>
+					))}
+				</div>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.post-item {
+		display: grid;
+		grid-template-columns: 132px minmax(0, 1fr);
+		gap: 28px;
+		padding: 28px 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.when {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+		padding-top: 4px;
+	}
+	.rt {
+		font-size: 13px;
+	}
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.title {
+		font-size: 21px;
+		line-height: 1.35;
+	}
+	.draft {
+		margin-left: 8px;
+		vertical-align: middle;
+		color: var(--warn);
+		border-color: var(--warn);
+	}
+	.desc {
+		font-size: 17px;
+		line-height: 1.6;
+		color: var(--text2);
+		max-width: 640px;
+	}
+	.tags {
+		display: flex;
+		gap: 6px;
+		flex-wrap: wrap;
+		margin-top: 4px;
+	}
+	@media (max-width: 639px) {
+		.post-item {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			padding: 22px 0;
+		}
+		.when {
+			flex-direction: row;
+			gap: 14px;
+			font-size: 13px;
+			padding: 0;
+		}
+		.title {
+			font-size: 20px;
+		}
+		.desc {
+			font-size: 16px;
+		}
+	}
+</style>

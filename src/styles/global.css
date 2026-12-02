@@ -1,141 +1,352 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  Design system tokens and base styles.
+  Source: the "Sebastian's Blog" design canvas (Colors, Typography, Foundations, Components).
+  Pages and components use only these variables, never hex values.
+*/
+
+:root,
+:root[data-theme='light'] {
+	color-scheme: light;
+	--bg: #fcfcfa;
+	--surface: #f3f4f0;
+	--code: #f1f2ee;
+	--border: #e2e3dd;
+	--border2: #c9cbc3;
+	--text: #1a1c25;
+	--heading: #1e2253;
+	--text2: #454a56;
+	--muted: #5f6470;
+	--accent: #2f6b3c;
+	--link: #2f6b3c;
+	--accentSoft: #e6f0e5;
+	--onAccent: #ffffff;
+	--note: #1f5fd1;
+	--noteSoft: #e8eef9;
+	--warn: #855a00;
+	--warnSoft: #f6eedc;
+	--synKw: #1f4fb0;
+	--synStr: #2f6b3c;
+	--synNum: #9a5517;
+	--synFn: #7a3fb0;
+	--synCom: #62676f;
+	--chart1: #1f5fd1;
+	--chart2: #9a5517;
+	--chart3: #0b7467;
+	--chart4: #8e5bc2;
+	--logo: #1e2253;
+	--logoAccent: #3b5b3a;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #111319;
+	--surface: #171a22;
+	--code: #1a1d26;
+	--border: #262a34;
+	--border2: #3a3f4b;
+	--text: #e4e6ee;
+	--heading: #eef0fb;
+	--text2: #b4b9c6;
+	--muted: #9097a5;
+	--accent: #8cc28f;
+	--link: #8cc28f;
+	--accentSoft: #1c2a20;
+	--onAccent: #0f1a12;
+	--note: #7eaeff;
+	--noteSoft: #18223a;
+	--warn: #e8b04b;
+	--warnSoft: #2a2316;
+	--synKw: #8db6ff;
+	--synStr: #8cc28f;
+	--synNum: #e3a566;
+	--synFn: #c9a6f2;
+	--synCom: #8a91a0;
+	--chart1: #6ba4ff;
+	--chart2: #e3a566;
+	--chart3: #41c9b6;
+	--chart4: #b896ee;
+	--logo: #dde0f5;
+	--logoAccent: #7fa57b;
+}
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	--font-body: var(--font-literata), Georgia, serif;
+	--font-ui: var(--font-plex), system-ui, sans-serif;
+	--font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+	/* Page widths */
+	--w-prose: 680px;
+	--w-narrow: 880px;
+	--w-page: 1120px;
+	--w-post: 1200px;
+	--pad-x: 32px;
 }
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+}
+
 body {
-	font-family: var(--font-atkinson);
 	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-body);
+	font-size: 18px;
 	line-height: 1.7;
+	font-optical-sizing: auto;
+	-webkit-font-smoothing: antialiased;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
 }
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+
+body > main {
+	flex: 1 0 auto;
+	width: 100%;
 }
+
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
+h4 {
+	font-family: var(--font-ui);
+	color: var(--heading);
+	margin: 0;
+	letter-spacing: -0.01em;
+	font-weight: 600;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: 44px;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
 }
 h2 {
-	font-size: 2.441em;
+	font-size: 28px;
+	line-height: 1.25;
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 21px;
+	line-height: 1.35;
 }
 h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
-	font-weight: 700;
-}
-a {
-	color: var(--accent);
-}
-a:hover {
-	color: var(--accent);
+	font-size: 18px;
+	line-height: 1.4;
 }
 p {
-	margin-bottom: 1em;
+	margin: 0;
 }
-.prose p {
-	margin-bottom: 2em;
+
+a {
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
 }
-textarea {
-	width: 100%;
-	font-size: 16px;
+a:hover {
+	text-decoration-color: var(--link);
+	text-decoration-thickness: 2px;
 }
-input {
-	font-size: 16px;
+a.plain {
+	color: inherit;
+	text-decoration: none;
 }
-table {
-	width: 100%;
+a.plain:hover .ttl {
+	color: var(--link);
 }
+.ttl {
+	transition: color 0.15s;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
 }
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+
+.ui {
+	font-family: var(--font-ui);
 }
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
-}
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+.mono {
+	font-family: var(--font-mono);
+	font-variant-ligatures: none;
 }
 
 .sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
 	position: absolute !important;
-	height: 1px;
 	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
-	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
+	clip: rect(0 0 0 0);
 	white-space: nowrap;
+	border: 0;
+}
+
+/* Overline label */
+.lbl-over {
+	font-family: var(--font-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted);
+	line-height: 1.3;
+}
+
+/* Meta row: dates, reading time */
+.meta {
+	font-family: var(--font-ui);
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--muted);
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+	font-variant-numeric: tabular-nums;
+}
+.meta > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Icon-only button */
+.ibtn {
+	width: 44px;
+	height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	border: 0;
+	background: transparent;
+	color: var(--text2);
+	cursor: pointer;
+	padding: 0;
+	text-decoration: none;
+}
+a.ibtn {
+	color: var(--text2);
+}
+.ibtn:hover {
+	background: var(--surface);
+	color: var(--heading);
+}
+
+/* Tag chip */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 26px;
+	padding: 0 10px;
+	border-radius: 999px;
+	border: 1px solid var(--border2);
+	font-family: var(--font-ui);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+}
+a.chip {
+	color: var(--text2);
+	text-decoration: none;
+}
+a.chip:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+.chip.on,
+a.chip.on {
+	background: var(--accentSoft);
+	border-color: transparent;
+	color: var(--accent);
+}
+
+/* Buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 18px;
+	border-radius: 8px;
+	font-family: var(--font-ui);
+	font-size: 15px;
+	font-weight: 500;
+	border: 1px solid transparent;
+	cursor: pointer;
+	text-decoration: none;
+}
+a.btn-primary,
+.btn-primary {
+	background: var(--accent);
+	color: var(--onAccent);
+	text-decoration: none;
+}
+a.btn-primary:hover {
+	background: color-mix(in srgb, var(--accent) 88%, var(--heading));
+}
+a.btn-secondary,
+.btn-secondary {
+	background: transparent;
+	color: var(--heading);
+	border-color: var(--border2);
+	text-decoration: none;
+}
+.btn-secondary:hover {
+	background: var(--surface);
+}
+
+/* Back link ("All posts", "All tags") */
+.back {
+	font-family: var(--font-ui);
+	font-size: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	text-decoration: none;
+	color: var(--text2);
+	min-height: 32px;
+	align-self: flex-start;
+}
+a.back {
+	color: var(--text2);
+	text-decoration: none;
+}
+a.back:hover {
+	color: var(--link);
+}
+
+@media (max-width: 639px) {
+	:root {
+		--pad-x: 20px;
+	}
+	body {
+		font-size: 17px;
+	}
+	h1 {
+		font-size: 32px;
+		line-height: 1.15;
+	}
+	h2 {
+		font-size: 24px;
+	}
+	h3 {
+		font-size: 19px;
+	}
 }

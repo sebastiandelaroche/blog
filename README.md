@@ -9,7 +9,11 @@ I'm a software engineer with 12+ years of experience, moving into **quant engine
 - **Mathematics**: notes from my degree coursework
 - **Statistics and probability**: the foundations behind quantitative work
 - **Quant engineering**: quantitative finance concepts and the engineering around them
+- **C++ and programming**: the languages and tools the quant role needs
+- **AI engineering**: from time to time
 - **The career switch**: what carries over from software engineering and what doesn't
+
+More topics will come as I keep learning.
 
 You can follow new posts via RSS at [`/rss.xml`](https://sebastian.alsysta.com/rss.xml).
 
